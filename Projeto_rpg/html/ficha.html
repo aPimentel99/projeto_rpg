@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha do Investigador</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #eee;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      border-bottom: 1px solid #444;
+      padding-bottom: 5px;
+    }
+
+    .portrait, .atributos, .caracteristicas, .pericias, .inventario {
+      margin-bottom: 30px;
+    }
+
+    option {
+      color: black;
+    }
+
+    input, select {
+      outline: none;
+      border: none;
+      background: none;
+      color: white;
+      font-size: medium;
+      font-weight: 700;
+    }
+
+    .atributos span,
+    .caracteristicas span {
+      display: inline-block;
+      width: 100px;
+      margin-right: 10px;
+    }
+
+    .pericia {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 3px 0;
+      border-bottom: 1px dotted #333;
+    }
+
+    .fotinha {
+      width: 180px;
+      height: 180px;
+      border-radius: 5%;
+      overflow: hidden;
+      border: 2px solid #444;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .fotinha img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      background: #000;
+      color: #eee;
+    }
+
+    .portrait {
+        margin-top: 30px;
+        display: flex;
+        align-items: flex-start;
+        gap: 20px
+    }
+
+    .portrait-info {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Ficha do Investigador</h1>
+
+  <!-- Retrato e dados básicos -->
+  <div class="portrait">
+    <div class="fotinha">
+      <img id="portraitImg" src="">
+          <input type="file" id="portraitInput" accept="image/*" hidden>
+    </div>
+    <div class="portrait_info">
+    <form id="subForm">
+    <span>Nome: <input id="nomeText" type="text"></span><br>
+    <span>Ocupação: <input id="ocupacaoText" type="text"></span><br>
+    <label for="status">Status: </label>
+    <select name="status" id="status">
+      <option value="miseravel">Miserável</option>
+      <option value="apertado">Apertado</option>
+      <option value="estavel">Estável</option>
+      <option value="confortavel">Confortável</option>
+      <option value="rico">Rico</option>
+    </select>
+    <br>
+    </form>
+    <span>Vida: <strong id="vida"></strong></span><br>
+    <span>Sanidade: <strong id="sanidade"></strong></span><br>
+    <span>Pontos de Magia: <strong id="magia"></strong></span><br>
+    <span>Movimento: <strong id="movimento"></strong></span><br>
+    <span>Bônus de Dano (BD): <strong id="bd"></strong></span>
+    </div>
+  </div>
+
+  <!-- Atributos -->
+  <div class="atributos">
+    <h2>Atributos</h2>
+    <span>For: <strong id="for"></strong></span>
+    <span>Con: <strong id="con"></strong></span>
+    <span>Tam: <strong id="tam"></strong></span>
+    <span>Int: <strong id="int"></strong></span>
+    <span>Pod: <strong id="pod"></strong></span>
+    <span>Des: <strong id="des"></strong></span>
+    <span>Apa: <strong id="apa"></strong></span>
+    <span>Edu: <strong id="edu"></strong></span>
+  </div>
+
+  <!-- Características calculadas -->
+  <div class="caracteristicas">
+    <h2>Características</h2>
+    <span>Ideia: <strong id="ideia"></strong></span>
+    <span>Sorte: <strong id="sorte"></strong></span>
+    <span>Saber: <strong id="saber"></strong></span>
+  </div>
+
+  <!-- Perícias -->
+  <div class="pericias">
+    <h2>Perícias</h2>
+
+    <div class="pericia"><span>Agrarrar</span><strong id="agarrar"></strong></div>
+    <div class="pericia"><span>Antropologia</span><strong id="antropologia"></strong></div>
+    <div class="pericia"><span>Arqueologia</span><strong id="arqueologia"></strong></div>
+    <div class="pericia"><span>Arremessar</span><strong id="arremessar"></strong></div>
+    <div class="pericia"><span>Arte</span><strong id="arte"></strong></div>
+    <div class="pericia"><span>Artes Marciais</span><strong id="artesMarciais"></strong></div>
+    <div class="pericia"><span>Astronomia</span><strong id="astronomia"></strong></div>
+    <div class="pericia"><span>Barganha</span><strong id="barganha"></strong></div>
+    <div class="pericia"><span>Biologia</span><strong id="biologia"></strong></div>
+    <div class="pericia"><span>Cabeçada</span><strong id="cabecada"></strong></div>
+    <div class="pericia"><span>Cavalgar</span><strong id="cavalgar"></strong></div>
+    <div class="pericia"><span>Chaveiro</span><strong id="chaveiro"></strong></div>
+    <div class="pericia"><span>Chute</span><strong id="chute"></strong></div>
+    <div class="pericia"><span>Computação</span><strong id="computacao"></strong></div>
+    <div class="pericia"><span>Contabilidade</span><strong id="contabilidade"></strong></div>
+    <div class="pericia"><span>Crédito</span><strong id="credito"></strong></div>
+    <div class="pericia"><span>Direito</span><strong id="direito"></strong></div>
+    <div class="pericia"><span>Dirigir Auto/Cavalos</span><strong id="dirigirAutoCavalos"></strong></div>
+    <div class="pericia"><span>Disfarce</span><strong id="disfarce"></strong></div>
+    <div class="pericia"><span>Eletrônica</span><strong id="eletronica"></strong></div>
+
+    <div class="pericia"><span>Escalar</span><strong id="escalar"></strong></div>
+    <div class="pericia"><span>Esconder</span><strong id="esconder"></strong></div>
+    <div class="pericia"><span>Escutar</span><strong id="escutar"></strong></div>
+    <div class="pericia"><span>Espingarda</span><strong id="espingarda"></strong></div>
+    <div class="pericia"><span>Esquiva</span><strong id="esquiva"></strong></div>
+    <div class="pericia"><span>Farmácia</span><strong id="farmacia"></strong></div>
+    <div class="pericia"><span>Física</span><strong id="fisica"></strong></div>
+    <div class="pericia"><span>Fotografia</span><strong id="fotografia"></strong></div>
+    <div class="pericia"><span>Furtividade</span><strong id="furtividade"></strong></div>
+    <div class="pericia"><span>Geologia</span><strong id="geologia"></strong></div>
+    <div class="pericia"><span>História</span><strong id="historia"></strong></div>
+    <div class="pericia"><span>História Natural</span><strong id="historiaNatural"></strong></div>
+    <div class="pericia"><span>Lábia</span><strong id="labia"></strong></div>
+    <div class="pericia"><span>Língua Nativa</span><strong id="linguaNativa"></strong></div>
+    <div class="pericia"><span>Localizar</span><strong id="localizar"></strong></div>
+    <div class="pericia"><span>Medicina</span><strong id="medicina"></strong></div>
+    <div class="pericia"><span>Metralhadora</span><strong id="metralhadora"></strong></div>
+    <div class="pericia"><span>Mitos de Cthulhu</span><strong id="mitosDeCthulhu"></strong></div>
+    <div class="pericia"><span>Nadar</span><strong id="nadar"></strong></div>
+    <div class="pericia"><span>Navegar</span><strong id="navegar"></strong></div>
+
+    <div class="pericia"><span>Ocultar</span><strong id="ocultar"></strong></div>
+    <div class="pericia"><span>Ocultismo</span><strong id="ocultismo"></strong></div>
+    <div class="pericia"><span>Ofício</span><strong id="oficio"></strong></div>
+    <div class="pericia"><span>Op. Máquina Pesada</span><strong id="opMaquinaPesada"></strong></div>
+    <div class="pericia"><span>Outra Língua</span><strong id="outraLingua"></strong></div>
+    <div class="pericia"><span>Persuadir</span><strong id="persuadir"></strong></div>
+    <div class="pericia"><span>Pesquisar Biblioteca</span><strong id="pesquisarBiblioteca"></strong></div>
+    <div class="pericia"><span>Pilotar</span><strong id="pilotar"></strong></div>
+    <div class="pericia"><span>Pistola</span><strong id="pistola"></strong></div>
+    <div class="pericia"><span>Primeiros Socorros</span><strong id="primeirosSocorros"></strong></div>
+    <div class="pericia"><span>Psicanálise</span><strong id="psicanalise"></strong></div>
+    <div class="pericia"><span>Psicologia</span><strong id="psicologia"></strong></div>
+    <div class="pericia"><span>Pulo</span><strong id="pulo"></strong></div>
+    <div class="pericia"><span>Punho/Soco</span><strong id="punhoSoco"></strong></div>
+    <div class="pericia"><span>Química</span><strong id="quimica"></strong></div>
+    <div class="pericia"><span>Rastrear</span><strong id="rastrear"></strong></div>
+    <div class="pericia"><span>Reparo Elétrico</span><strong id="reparoEletrico"></strong></div>
+    <div class="pericia"><span>Reparo Mecânico</span><strong id="reparoMecanico"></strong></div>
+    <div class="pericia"><span>Rifle</span><strong id="rifle"></strong></div>
+    <div class="pericia"><span>Submetralhadora</span><strong id="submetralhadora"></strong></div>
+  </div>
+
+  <!-- Inventário -->
+  <div class="inventario">
+    <h2>Inventário: <span>100</span>/<span>999</span></h2>
+      <textarea id="inventarioText"></textarea>
+  </div>
+
+</div>
+
+<script src="../javascript/ficha.js"></script>
+<script src="../javascript/salvar.js"></script>
+</body>
+</html>
